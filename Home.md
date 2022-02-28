@@ -10,31 +10,31 @@ How to work:
 
 - Joystick on web Browser [send data via header GET]
 - Rx data to web server async installed on microcontroller (ESP8266)
-- Decodifico i dati (coordinate X e Y) e le elaboro per poter mandare i comandi ai motori
+- convert data(coordinate X and Y) and elaboration for send command to motors
 
-## Materiale:
+## Materials:
 
 
 - ESP8266
-- Driver motori LM298
-- Batteria superiore ai 7V, massimo 12v
-- Dc-Dc step down (alimentazione del micro 3.3v o 5v)
-- Pezzi cingolato e motori, suggerisco: [cingolato giocattolo](https://it.banggood.com/3V-9V-DIY-Shock-Absorbed-Smart-Robot-Tank-Chassis-Crawler-Car-Kit-With-260-Motor-p-1184648.html?rmmds=myorder&cur_warehouse=CN)
+- Driver motor LM298
+- Batt over 7V, max 12v
+- Dc-Dc step down (alim. 3.3v o 5v)
+- Tank component and motors, suggest: [toy under tank](https://it.banggood.com/3V-9V-DIY-Shock-Absorbed-Smart-Robot-Tank-Chassis-Crawler-Car-Kit-With-260-Motor-p-1184648.html?rmmds=myorder&cur_warehouse=CN) (link to Italy send)
 
-## Librerie
+## Library
 
 - [web server async](https://github.com/me-no-dev/ESPAsyncWebServer)
 - [ESPAsyncTCP](https://github.com/me-no-dev/ESPAsyncTCP)
-- [Plug-in per lo SPIFF](https://github.com/esp8266/arduino-esp8266fs-plugin/releases) , ti consiglio di leggere questa guida molto ben fatta di [Renzo Mischianti](https://www.mischianti.org/it/2019/08/30/wemos-d1-mini-esp8266-sistema-operativo-integrato-spiffs-parte-2/) da cui ho preso numerosi spunti e ringrazio.
+- [Plug-in for SPIFF](https://github.com/esp8266/arduino-esp8266fs-plugin/releases) , suggest to read this tutorial [Renzo Mischianti](https://www.mischianti.org/it/2019/08/30/wemos-d1-mini-esp8266-sistema-operativo-integrato-spiffs-parte-2/) where i've take some ideas.
 
-## Interfaccia grafica
+## Graphic interface
 
-Come Joystik ho usato quello creato da Roberto D'Amico 
+How Joystik i've take the creation of Roberto D'Amico 
 https://github.com/bobboteck/JoyStick 
 
 ![image](https://user-images.githubusercontent.com/44021742/155380700-e82b2d04-7dc6-47b7-b091-1b8cc5ef1045.png)
 
-il codice essenziale utilizzato per inviare i dati dal Joystick verso il server tramite il metodo GET è il seguente: 
+the essential code that i've use for send data to Joystick to Server with get is this: 
 
 ````
     if ( letsDoIt ) {
@@ -46,11 +46,11 @@ il codice essenziale utilizzato per inviare i dati dal Joystick verso il server 
     
 ````
 
-In questo caso è un semaforo, una volta inviati i dati è sufficiente rispondere con qualunque informazione.
+This is a stoplight, after send data you need replay with any data.
 
-## Software microcontrollore
+## Software microcontroller
 
-Il codice di risposta sull'ESP8266 che da adesso chiameremo uP è il seguente:
+Reply code on ESP8266 :
 
 ````
 // richiesta di esempio personalizzata di prova
